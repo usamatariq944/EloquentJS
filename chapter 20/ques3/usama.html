@@ -1,0 +1,49 @@
+<p>Usama.com</p>
+<select id="fileList">
+</select>
+<p>
+<textarea id="content">
+    one
+    two
+    three
+</textarea>
+<br/>
+<button onclick="saveContent()" >Save</button>
+</p>
+
+<script>
+ fileNames = document.querySelector("#fileList");
+ fileContent = document.querySelector("#content");
+
+fileContent.textContent="hello test content";
+
+//var opt = document.createElement('option');
+//opt.textContent = 'test';
+//fileNames.appendChild(opt);
+
+ fetch("/").then(resp => resp.text()).then(texts =>{
+    for (let text of texts.split("\n")){
+        let option = document.createElement("option");
+        option.textContent = text;
+        fileNames.appendChild(option);
+        
+        
+
+    }});
+    //moved outside to call when we select another option.(change of event)
+    function loadContent(){
+        fetch(fileNames.value).then(resp => resp.text()).then(content => {
+            fileContent.value = content;
+        });
+    }
+    fileNames.addEventListener("change", loadContent);
+
+    function saveContent(){
+        fetch(fileNames.value, {method: "PUT", body: fileContent.value});
+}
+
+
+
+</script>
+
+

@@ -1,0 +1,49 @@
+<div></div>
+<script>
+  // The old draw tool. Rewrite this.
+  function draw(pos, state, dispatch) {
+    function connect(newPos, state) {
+      let line = drawLine(pos, newPos, state.color);
+      pos = newPos;
+      dispatch({picture: state.picture.draw(line)});
+    }
+    connect(pos, state);
+    return connect;
+  }         
+  function drawLine(pos,newPos,color){
+    let points=[];
+    let y1=pos.y;
+    let x1=pos.x;
+    //for horizontalish lineM
+    if (Math.abs(pos.x - newPos.x) > Math.abs(pos.y - newPos.y))
+      {
+        if(pos.x>newPos.x){
+          [pos,newPos]=[newPos,pos];//handling right to left
+        }
+        for(x1=pos.x; x1<newPos.x; x1++){
+          slope=(newPos.y-pos.y)/(newPos.x-pos.x);
+          points.push({x:x1,y:Math.round(y1),color});
+          y1=y1+slope;
+        }
+      } //for verticalish line
+    else{
+      if(pos.y>newPos.y){
+          [pos,newPos]=[newPos,pos];//handling bottom to top
+        }
+      for(y2=pos.y; y2<newPos.y; y2++){
+      slope=(newPos.x-pos.x)/(newPos.y-pos.y);
+      points.push({x:Math.round(x1),y:y2,color})
+      x1=x1+slope;
+    }
+    } 
+    return points;
+  }
+     function line(pos, state, dispatch) {
+    // Your code here    
+  }
+
+  let dom = startPixelEditor({
+    tools: {draw, line, fill, rectangle, pick}
+  });
+  document.querySelector("div").appendChild(dom);
+</script>
